@@ -1,0 +1,40 @@
+name: NixSec OCR Benchmark — Build and Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'datasets/ocr-benchmark-starter/**'
+      - '.github/workflows/nixsec-ocr-benchmark.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: datasets/ocr-benchmark-starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install -r requirements.txt
+      - name: Generate, audit and test
+        run: |
+          python generate.py --count 30
+          python audit.py --dataset demo_dataset
+          python -m unittest test_benchmark.py
+      - name: Run Tesseract baseline
+        run: |
+          python baseline_tesseract.py --dataset demo_dataset --out baseline_predictions.jsonl
+          python score.py --truth demo_dataset/ground_truth.jsonl --predictions baseline_predictions.jsonl --out results.json
+      - name: Export benchmark artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nixsec-ocr-prototype
+          path: |
+            datasets/ocr-benchmark-starter/demo_dataset/
+            datasets/ocr-benchmark-starter/baseline_predictions.jsonl
+            datasets/ocr-benchmark-starter/results.json

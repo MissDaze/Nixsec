@@ -1,0 +1,184 @@
+{
+  "documents_in_ground_truth": 30,
+  "documents_submitted": 30,
+  "field_accuracy": 0.9667,
+  "complete_document_accuracy": 0.9,
+  "by_field": {
+    "supplier": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    },
+    "invoice_number": {
+      "correct": 27,
+      "total": 30,
+      "accuracy": 0.9
+    },
+    "issue_date": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    },
+    "due_date": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    },
+    "subtotal_cents": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    },
+    "gst_cents": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    },
+    "printed_total_cents": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    "arithmetic_mismatch": {
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9667
+    }
+  },
+  "by_scenario": {
+    "clean": {
+      "documents": 4,
+      "fully_correct": 4,
+      "fields_correct": 36,
+      "fields_total": 36,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "blur": {
+      "documents": 4,
+      "fully_correct": 1,
+      "fields_correct": 27,
+      "fields_total": 36,
+      "field_accuracy": 0.75,
+      "complete_accuracy": 0.25
+    },
+    "low_contrast": {
+      "documents": 4,
+      "fully_correct": 4,
+      "fields_correct": 36,
+      "fields_total": 36,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "skew": {
+      "documents": 4,
+      "fully_correct": 4,
+      "fields_correct": 36,
+      "fields_total": 36,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "noisy": {
+      "documents": 4,
+      "fully_correct": 4,
+      "fields_correct": 36,
+      "fields_total": 36,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "compression": {
+      "documents": 4,
+      "fully_correct": 4,
+      "fields_correct": 36,
+      "fields_total": 36,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "incorrect_total": {
+      "documents": 3,
+      "fully_correct": 3,
+      "fields_correct": 27,
+      "fields_total": 27,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    },
+    "faded_and_incorrect_total": {
+      "documents": 3,
+      "fully_correct": 3,
+      "fields_correct": 27,
+      "fields_total": 27,
+      "field_accuracy": 1.0,
+      "complete_accuracy": 1.0
+    }
+  },
+  "failures": [
+    {
+      "document_id": "INV-0002",
+      "scenario": "blur",
+      "field": "invoice_number",
+      "expected": "NX-202602",
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "supplier",
+      "expected": "Pinebridge Equipment",
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "invoice_number",
+      "expected": "NX-202610",
+      "actual": "NX-20261"
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "issue_date",
+      "expected": "2026-10-10",
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "currency",
+      "expected": "AUD",
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "subtotal_cents",
+      "expected": 60860,
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "gst_cents",
+      "expected": 6086,
+      "actual": null
+    },
+    {
+      "document_id": "INV-0010",
+      "scenario": "blur",
+      "field": "arithmetic_mismatch",
+      "expected": false,
+      "actual": null
+    },
+    {
+      "document_id": "INV-0026",
+      "scenario": "blur",
+      "field": "invoice_number",
+      "expected": "NX-202626",
+      "actual": null
+    }
+  ]
+}
